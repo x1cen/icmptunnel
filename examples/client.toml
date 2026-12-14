@@ -1,0 +1,49 @@
+# Basic ICMP Tunnel Client Configuration
+server_addr = "1.2.3.4"
+auth_token = "replace-with-icmptunnel-keygen-token"
+
+[icmp]
+max_packet_size = 1472
+socket_buf_mb = 16
+ttl = 64
+
+[transport]
+window_size = 512
+stream_window_bytes = 1048576
+max_streams = 4096
+retransmit_timeout = "150ms"
+heartbeat_interval = "5s"
+session_timeout = "60s"
+compression = "lz4"
+enable_crc = true
+pacing_enabled = true
+
+[encryption]
+enabled = true
+method = "chacha20-poly1305"
+key = "0000000000000000000000000000000000000000000000000000000000000000"
+
+[[socks5]]
+listen = "127.0.0.1:1080"
+username = ""
+password = ""
+
+[[forwards]]
+listen = "127.0.0.1:8080"
+destination = "127.0.0.1:80"
+protocol = "tcp"
+
+[[forwards]]
+listen = "127.0.0.1:5353"
+destination = "8.8.8.8:53"
+protocol = "udp"
+
+[recovery]
+enabled = true
+max_reconnects = 100
+reconnect_delay = "200ms"
+max_reconnect_delay = "30s"
+
+[logging]
+level = "info"
+output = "stdout"

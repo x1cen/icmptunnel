@@ -1,0 +1,12 @@
+/target/
+*.log
+*.exe
+bin/
+test/local_*.toml
+.agent/
+.system_generated/
+.DS_Store
+/server.toml
+/client.toml
+/relay.toml
+/production

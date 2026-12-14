@@ -1,0 +1,10 @@
+# Secure ICMP Spoofing Relay Configuration
+listen = "0.0.0.0"
+target_server = "1.2.3.4"
+allowed_sources = []
+rate_limit = 10000
+max_tracked_sources = 65536
+
+[logging]
+level = "info"
+output = "stdout"
